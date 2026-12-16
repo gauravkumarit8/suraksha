@@ -122,7 +122,13 @@ class SettingsRepository {
 
 /// Removes every key this app owns.
 Future<void> eraseAllLocalData(KeyValueStore store) async {
-  for (final k in [_contactsKey, _sosKey, _nameKey, _localeKey]) {
+  for (final k in [
+    _contactsKey,
+    _sosKey,
+    _nameKey,
+    _localeKey,
+    'safe_walk_v1', // SafeWalkRepository.storageKey
+  ]) {
     await store.delete(k);
   }
 }

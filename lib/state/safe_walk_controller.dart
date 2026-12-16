@@ -2,10 +2,18 @@ import 'package:flutter/foundation.dart';
 
 import '../core/models.dart';
 import '../core/safe_walk_engine.dart';
+import '../core/safe_walk_store.dart';
 
 class SafeWalkController extends ChangeNotifier {
-  SafeWalkController({required void Function(SafeWalkState) onTimeout}) {
-    _engine = SafeWalkEngine(onChange: notifyListeners, onTimeout: onTimeout);
+  SafeWalkController({
+    required void Function(SafeWalkState) onTimeout,
+    SafeWalkRepository? repository,
+  }) {
+    _engine = SafeWalkEngine(
+      onChange: notifyListeners,
+      onTimeout: onTimeout,
+      repository: repository,
+    );
   }
 
   late final SafeWalkEngine _engine;
@@ -26,6 +34,9 @@ class SafeWalkController extends ChangeNotifier {
   void extend(Duration by) => _engine.extend(by);
   void finishSafely() => _engine.finishSafely();
   void acknowledgeTimeout() => _engine.acknowledgeTimeout();
+
+  /// Call on app start and whenever the app returns to the foreground.
+  Future<void> onAppResumed() => _engine.onAppResumed();
 
   @override
   void dispose() {

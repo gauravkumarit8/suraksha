@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -113,7 +114,8 @@ class _SafeWalkScreenState extends State<SafeWalkScreen> {
         const SizedBox(height: 8),
         SegmentedButton<int>(
           segments: [
-            for (final m in const [15, 30, 60])
+            // 1 minute exists only in debug builds, so the timeout is easy to test.
+            for (final m in [if (kDebugMode) 1, 15, 30, 60])
               ButtonSegment<int>(value: m, label: Text(l10n.minutesOption(m))),
           ],
           selected: {_minutes},

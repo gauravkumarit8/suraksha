@@ -1,6 +1,7 @@
 import '../core/models.dart';
 import '../core/ports.dart';
 import '../core/repositories.dart';
+import '../core/safe_walk_store.dart';
 import '../platform/battery_source.dart';
 import '../platform/geo_location_source.dart';
 import '../platform/secure_store.dart';
@@ -49,6 +50,7 @@ class AppDependencies {
 
     late final SafeWalkController safeWalk;
     safeWalk = SafeWalkController(
+      repository: SafeWalkRepository(store),
       onTimeout: (finished) {
         final contact = finished.contact;
         AppNavigator.showSos();

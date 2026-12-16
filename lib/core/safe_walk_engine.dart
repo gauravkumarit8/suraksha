@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'models.dart';
+import 'safe_walk_store.dart';
 
 enum SafeWalkPhase { idle, active, timedOut }
 
@@ -28,21 +29,30 @@ class SafeWalkState {
   }
 }
 
-/// Foreground-only timer for the first release. If Android kills the app the
-/// timeout will NOT fire; a foreground service is planned for the next sprint.
+/// Safe Walk timer.
+///
+/// The walk is saved to storage, so if Android closes the app the walk is
+/// picked up again by [onAppResumed] the next time the app opens. If the end
+/// time has already passed by then, [onTimeout] fires straight away.
+///
+/// Honest limit: nothing can run while the app is closed. Until the person
+/// reopens the app (or a notification brings them back), no alert starts.
 class SafeWalkEngine {
   SafeWalkEngine({
     required void Function() onChange,
     required void Function(SafeWalkState finished) onTimeout,
+    SafeWalkRepository? repository,
     DateTime Function()? now,
     Duration tickEvery = const Duration(seconds: 1),
   }) : _onChange = onChange,
        _onTimeout = onTimeout,
+       _repo = repository,
        _now = now ?? DateTime.now,
        _tickEvery = tickEvery;
 
   final void Function() _onChange;
   final void Function(SafeWalkState finished) _onTimeout;
+  final SafeWalkRepository? _repo;
   final DateTime Function() _now;
   final Duration _tickEvery;
 
@@ -50,7 +60,47 @@ class SafeWalkEngine {
   SafeWalkState get state => _state;
   Timer? _timer;
 
+  // Storage jobs run strictly one after another.
+  Future<void> _io = Future<void>.value();
+
+  /// Completes when all pending storage writes are done (used by tests).
+  Future<void> flush() => _io;
+
+  void _enqueue(Future<void> Function() job) {
+    _io = _io.then((_) async {
+      try {
+        await job();
+      } catch (_) {
+        // Storage trouble must never break the timer.
+      }
+    });
+  }
+
+  void _save() {
+    final repo = _repo;
+    final contact = _state.contact;
+    final end = _state.endsAt;
+    if (repo == null || contact == null || end == null) return;
+    final snap = SafeWalkSnapshot(
+      endsAt: end,
+      contact: contact,
+      destination: _state.destination,
+    );
+    _enqueue(() => repo.save(snap));
+  }
+
+  void _clearSaved() {
+    final repo = _repo;
+    if (repo == null) return;
+    _enqueue(repo.clear);
+  }
+
   Duration get remaining => _state.remaining(_now());
+
+  void _startTimer() {
+    _timer?.cancel();
+    _timer = Timer.periodic(_tickEvery, (_) => tick());
+  }
 
   void start({
     required Duration duration,
@@ -65,8 +115,8 @@ class SafeWalkEngine {
       destination: (dest == null || dest.isEmpty) ? null : dest,
       contact: contact,
     );
-    _timer?.cancel();
-    _timer = Timer.periodic(_tickEvery, (_) => tick());
+    _save();
+    _startTimer();
     _onChange();
   }
 
@@ -78,6 +128,7 @@ class SafeWalkEngine {
       destination: _state.destination,
       contact: _state.contact,
     );
+    _save();
     _onChange();
   }
 
@@ -85,6 +136,7 @@ class SafeWalkEngine {
     _timer?.cancel();
     _timer = null;
     _state = const SafeWalkState();
+    _clearSaved();
     _onChange();
   }
 
@@ -103,8 +155,49 @@ class SafeWalkEngine {
       destination: _state.destination,
       contact: _state.contact,
     );
+    // The SOS flow owns the alert from here; forget the saved walk so a
+    // restart can never raise the same alert twice.
+    _clearSaved();
     _onChange();
     _onTimeout(_state);
+  }
+
+  /// Call when the app opens or returns to the foreground.
+  Future<void> onAppResumed() {
+    if (_state.isActive) {
+      tick();
+      return Future<void>.value();
+    }
+    return restore();
+  }
+
+  /// Picks up a walk that was saved before the app was closed.
+  Future<void> restore() async {
+    final repo = _repo;
+    if (repo == null || _state.isActive) return;
+    final snap = await repo.load();
+    if (snap == null || _state.isActive) return;
+
+    if (_now().isBefore(snap.endsAt)) {
+      _state = SafeWalkState(
+        phase: SafeWalkPhase.active,
+        endsAt: snap.endsAt,
+        destination: snap.destination,
+        contact: snap.contact,
+      );
+      _startTimer();
+      _onChange();
+    } else {
+      _state = SafeWalkState(
+        phase: SafeWalkPhase.timedOut,
+        endsAt: snap.endsAt,
+        destination: snap.destination,
+        contact: snap.contact,
+      );
+      _clearSaved();
+      _onChange();
+      _onTimeout(_state);
+    }
   }
 
   void acknowledgeTimeout() {

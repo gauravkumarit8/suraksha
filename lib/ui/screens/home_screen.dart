@@ -32,6 +32,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _refreshPermission();
+    // After the first frame so the SOS screen can be shown if a Safe Walk
+    // ended while the app was closed.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<SafeWalkController>().onAppResumed();
+    });
   }
 
   @override
@@ -42,7 +47,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _refreshPermission();
+    if (state == AppLifecycleState.resumed) {
+      _refreshPermission();
+      context.read<SafeWalkController>().onAppResumed();
+    }
   }
 
   Future<void> _refreshPermission() async {
