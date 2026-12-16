@@ -1,0 +1,179 @@
+{
+  "@@locale": "en",
+  "appTitle": "Suraksha",
+  "sosButtonLabel": "SOS",
+  "sosHoldHint": "Press and hold for 1 second to send an SOS",
+  "sosTapNote": "A quick tap does not send anything.",
+  "call112": "Call 112",
+  "call112Note": "Opens the phone dialer. Press the call button there.",
+  "setupTitle": "Finish setup",
+  "setupAddContact": "Add an emergency contact",
+  "setupAddName": "Add your name",
+  "setupAllowLocation": "Allow location for SOS",
+  "locationRationaleTitle": "Share your location in an emergency?",
+  "locationRationaleBody": "Suraksha uses your location only when you send an SOS or start a Safe Walk, so your contacts can find you. You can change this any time in Android settings.",
+  "allow": "Allow",
+  "notNow": "Not now",
+  "locationBlocked": "Location is blocked for Suraksha. Open Android settings to allow it.",
+  "openSettings": "Open settings",
+  "contactsTitle": "Emergency contacts",
+  "contactsSubtitle": "{count} added",
+  "@contactsSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addContact": "Add contact",
+  "contactName": "Name",
+  "contactPhone": "Mobile number",
+  "save": "Save",
+  "cancel": "Cancel",
+  "remove": "Remove",
+  "contactsEmpty": "No emergency contacts yet. Add someone who can help you.",
+  "errorNameRequired": "Please enter a name.",
+  "errorInvalidPhone": "Enter a valid mobile number.",
+  "errorDuplicate": "This number is already added.",
+  "errorLimitReached": "You can add up to {max} contacts for now.",
+  "@errorLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "removeContactTitle": "Remove {name}?",
+  "@removeContactTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSafeWalkSubtitle": "Walk with a safety timer",
+  "safeWalkTitle": "Safe Walk",
+  "safeWalkIntro": "Set a timer. If you do not mark yourself safe before it ends, Suraksha starts an SOS to your chosen contact.",
+  "safeWalkDuration": "How long will you be walking?",
+  "minutesOption": "{count} min",
+  "@minutesOption": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "safeWalkDestination": "Destination (optional)",
+  "safeWalkChooseContact": "Who should be alerted?",
+  "safeWalkStart": "Start Safe Walk",
+  "safeWalkNeedContact": "Add an emergency contact first.",
+  "safeWalkActiveTitle": "Safe Walk in progress",
+  "safeWalkTimeLeft": "Time left",
+  "safeWalkGoingTo": "Going to {destination}",
+  "@safeWalkGoingTo": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "safeWalkAlerting": "Will alert {name}",
+  "@safeWalkAlerting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "safeWalkImSafe": "I reached safely",
+  "safeWalkExtend": "Add 15 minutes",
+  "safeWalkKeepOpen": "Keep Suraksha open during your walk. This early version cannot raise the alert if Android closes the app.",
+  "safeWalkTimedOut": "Time is up. An SOS has been started.",
+  "safeWalkBanner": "Safe Walk active · {time} left",
+  "@safeWalkBanner": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sosCountdownTitle": "Sending SOS in {seconds}",
+  "@sosCountdownTitle": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sosCancelFalseAlarm": "Cancel – false alarm",
+  "sosWorkingTitle": "Preparing your SOS",
+  "sosStepSaved": "SOS saved on this phone",
+  "sosStepLocation": "Location",
+  "sosStepBattery": "Battery",
+  "sosStepMessage": "Message prepared",
+  "sosStepComposer": "Messaging app opened",
+  "statusPending": "Waiting",
+  "statusWorking": "Working…",
+  "statusDone": "Done",
+  "statusSkipped": "Skipped",
+  "statusFailed": "Not available",
+  "locLive": "Current location, accuracy about {meters} m",
+  "@locLive": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "locLastKnown": "Last known location from {time}. It may be out of date.",
+  "@locLastKnown": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "locUnavailable": "Location not available",
+  "locDenied": "Location permission is off",
+  "locServiceOff": "Location is turned off on this phone",
+  "batteryValue": "{percent}% battery",
+  "@batteryValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "batteryUnavailable": "Battery level not available",
+  "sosFinishedTitle": "Your SOS message is ready",
+  "sosFinishedNote": "Press Send in your messaging app. Suraksha cannot confirm that the message was sent or delivered.",
+  "sosNoContacts": "No emergency contacts are set. Call 112 or add a contact.",
+  "sosComposerFailed": "Could not open a messaging app. Call 112 or contact someone directly.",
+  "openMessageAgain": "Open message again",
+  "imSafe": "I am safe",
+  "sosSafeReady": "Safe message ready. Press Send in your messaging app.",
+  "sosMarkedSafe": "Marked as safe",
+  "done": "Done",
+  "sosCancelledTitle": "SOS cancelled",
+  "settingsTitle": "Settings",
+  "yourName": "Your name",
+  "yourNameHelp": "Used in SOS messages",
+  "saved": "Saved",
+  "language": "Language",
+  "languageSystem": "Phone default",
+  "eraseData": "Erase data on this phone",
+  "eraseConfirmTitle": "Erase all data?",
+  "eraseConfirmBody": "This removes your name, contacts and SOS history from this phone.",
+  "erased": "Data erased",
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "madeInKolkata": "Made in Kolkata",
+  "goodToKnowTitle": "Good to know",
+  "goodToKnowBody": "Suraksha helps you reach your family quickly, but it does not replace emergency services. Messages need mobile service and can be delayed or fail. Location depends on GPS and phone settings."
+}

@@ -1,0 +1,33 @@
+name: suraksha
+description: "Suraksha - Family Safety & SOS (Android-first, India)."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+# Constraints are left open ("any") on purpose for the very first resolve, so
+# pub picks the newest releases that work with Flutter 3.50.3. After the first
+# successful build run:   flutter pub upgrade --tighten
+# and commit pubspec.yaml + pubspec.lock so everyone builds the same versions.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  provider: any
+  geolocator: any
+  battery_plus: any
+  url_launcher: any
+  flutter_secure_storage: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any
+
+flutter:
+  uses-material-design: true
+  generate: true
