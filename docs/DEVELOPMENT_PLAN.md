@@ -2,20 +2,23 @@
 
 ## 1. Honest status of this starter
 **Verified in a sandbox (Dart 3.14.3, the same Dart that ships in Flutter 3.50.3):**
-- `dart analyze` on all logic code: no issues. 32 unit tests pass: phone validation, contact rules, SMS text, SOS engine order/failure handling, Safe Walk timer, storage corruption.
-- Every Dart file parses (syntax). Android manifest patcher tested on two manifest layouts. 92 localisation keys are consistent in en/hi/bn.
+- `dart analyze` on all logic code: no issues. 60 unit tests cover phone validation, contact rules, SMS text, SOS engine order/failure handling, siren, repeat, shake detector, shake controller, Safe Walk timer and persistence, storage corruption.
+- Every Dart file parses (syntax). Android manifest patcher tested on two manifest layouts. 121 localisation keys are consistent in en/hi/bn (en has placeholder metadata).
 
 **NOT verified (needs your first Codespaces run):**
-- That the Flutter UI and plugin code compiles (`flutter analyze`). Plugin APIs were written from knowledge; package versions are resolved at first `pub get`.
-- The Android build with AGP 9.x and the chosen plugins; behaviour on real phones.
+- That the Flutter UI, the two new Kotlin channels (`SirenChannel.kt`, `SensorMethodChannel.kt`) and plugin code compile (`flutter analyze` + Gradle). Plugin APIs were written from knowledge; package versions are resolved at first `pub get`.
+- The Android build with AGP 9.x and the chosen plugins; behaviour on real phones (siren volume/looping, shake threshold feel, accelerometer availability).
 - Hindi/Bengali wording needs a native-speaker review.
 
 ## 2. What the app does today
-Long-press SOS with 5 s cancel window · SOS saved locally **before** location/SMS · live or clearly-labelled last-known location · battery with timestamp · prefilled SMS composer (user presses Send; app never claims "sent") · "I am safe" follow-up · one-tap Call 112 · up to 3 emergency contacts (encrypted on device) · Safe Walk 15/30/60 min with extend/finish · language switch · erase local data · no accounts, no network calls.
+Long-press SOS with 5 s cancel window · SOS saved locally **before** location/SMS · live or clearly-labelled last-known location · battery with timestamp · prefilled SMS composer (user presses Send; app never claims "sent") · **local siren (looping alarm sound + vibration)** · **repeat reminder message every 5/10/15 min while active, max 6, stops on "I am safe"** · **shake 3 times to start SOS (foreground only, off by default)** · **SOS history screen** · "I am safe" follow-up · one-tap Call 112 · up to 3 emergency contacts (encrypted on device) · Safe Walk 15/30/60 min with extend/finish (survives restart) · language switch · SOS options in Settings · erase local data · no accounts, no network calls.
+
+Version label is 0.2.0 (+2).
 
 ## 3. Known limitations (shown to the user where relevant)
 - **Safe Walk only fires while the app is open.** Android can kill it. Fix = Sprint 2 foreground service.
-- SOS repeat every 10 min, siren and shake trigger are not built yet.
+- **Siren and repeat only work while the app stays alive.** Same foreground-service fix applies. The siren plays the phone's default alarm tone on the alarm stream (subject to the phone's alarm volume) and loops until the person marks themselves safe or dismisses; it never uses an audio file of its own.
+- **Shake SOS only works while the app is on screen**, is off by default, and still goes through the 5-second cancel screen so a bump cannot send anything.
 - Contacts are typed in, not picked (picker plugin API to be verified).
 - Nothing syncs to Firebase yet; SOS history is local only.
 

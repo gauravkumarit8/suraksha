@@ -33,6 +33,28 @@ abstract class MessageLauncher {
   Future<bool> dial(String number);
 }
 
+/// Local audible alert while an SOS is active (PRD 5.5 step 6). Best effort:
+/// depends on the phone's alarm volume and whether the app is still running.
+abstract class Siren {
+  /// Returns true when a sound or vibration actually started.
+  Future<bool> start();
+  Future<void> stop();
+}
+
+/// One accelerometer reading with gravity removed.
+class AccelSample {
+  const AccelSample(this.x, this.y, this.z, this.at);
+  final double x;
+  final double y;
+  final double z;
+  final DateTime at;
+}
+
+/// Foreground-only accelerometer stream for the shake SOS trigger.
+abstract class AccelSource {
+  Stream<AccelSample> samples();
+}
+
 abstract class KeyValueStore {
   Future<String?> read(String key);
   Future<void> write(String key, String value);

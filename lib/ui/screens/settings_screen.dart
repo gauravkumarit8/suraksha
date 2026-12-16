@@ -4,8 +4,10 @@ import 'package:provider/provider.dart';
 import '../../app/dependencies.dart';
 import '../../config/app_info.dart';
 import '../../state/settings_controller.dart';
+import '../../state/shake_controller.dart';
 import '../l10n_x.dart';
 import '../widgets/suraksha_card.dart';
+import 'sos_history_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -41,6 +43,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final settings = context.watch<SettingsController>();
+    final shakeUnsupported = context.watch<ShakeController>().sensorUnavailable;
 
     // Language names are shown in their own language on purpose.
     final languages = <(String?, String)>[
@@ -89,6 +92,87 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     onSelected: (_) => settings.setLocaleCode(code),
                   ),
               ],
+            ),
+            const SizedBox(height: 16),
+            Text(
+              l10n.sosSettingsTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            SurakshaCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.sosSirenTitle),
+                    subtitle: Text(l10n.sosSirenSubtitle),
+                    value: settings.sirenEnabled,
+                    onChanged: (v) => settings.setSirenEnabled(v),
+                  ),
+                  const Divider(),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      l10n.sosRepeatTitle,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                  Text(l10n.sosRepeatSubtitle),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      ChoiceChip(
+                        label: Text(l10n.sosRepeatOff),
+                        selected: settings.sosRepeatMinutes == 0,
+                        onSelected: (_) => settings.setSosRepeatMinutes(0),
+                      ),
+                      for (final m in const [5, 10, 15])
+                        ChoiceChip(
+                          label: Text(l10n.sosRepeatEvery(m)),
+                          selected: settings.sosRepeatMinutes == m,
+                          onSelected: (_) => settings.setSosRepeatMinutes(m),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.sosRepeatLimitNote,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  const Divider(height: 24),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.shakeTitle),
+                    subtitle: Text(
+                      shakeUnsupported
+                          ? '${l10n.shakeSubtitle}\n${l10n.shakeUnsupported}'
+                          : l10n.shakeSubtitle,
+                    ),
+                    value: settings.shakeEnabled && !shakeUnsupported,
+                    onChanged: shakeUnsupported
+                        ? null
+                        : (v) => settings.setShakeEnabled(v),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            SurakshaCard(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SosHistoryScreen(),
+                ),
+              ),
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.history, size: 32),
+                title: Text(l10n.historyTitle),
+                subtitle: Text(l10n.homeHistorySubtitle),
+                trailing: const Icon(Icons.chevron_right),
+              ),
             ),
             const SizedBox(height: 16),
             SurakshaCard(

@@ -320,4 +320,101 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodToKnowBody =>
       'Suraksha helps you reach your family quickly, but it does not replace emergency services. Messages need mobile service and can be delayed or fail. Location depends on GPS and phone settings.';
+
+  @override
+  String get historyTitle => 'SOS history';
+
+  @override
+  String get historyEmpty => 'No SOS yet. Events you start are saved on this phone.';
+
+  @override
+  String historyTriggerLabel(String trigger) {
+    return 'Started by: $trigger';
+  }
+
+  @override
+  String get historyTriggerLongPress => 'SOS button';
+
+  @override
+  String get historyTriggerSafeWalk => 'Safe Walk timeout';
+
+  @override
+  String get historyTriggerShake => 'Phone shake';
+
+  @override
+  String get historyStatusCountdown => 'countdown, not sent';
+
+  @override
+  String get historyStatusRunning => 'preparing';
+
+  @override
+  String get historyStatusComposerOpened => 'message ready, not confirmed sent';
+
+  @override
+  String get historyStatusComposerFailed => 'messaging app did not open';
+
+  @override
+  String get historyStatusNoContacts => 'no contacts set';
+
+  @override
+  String get historyStatusCancelled => 'cancelled before sending';
+
+  @override
+  String get historyStatusSafe => 'marked safe';
+
+  @override
+  String historyContacts(int count) {
+    return 'Contacts: $count';
+  }
+
+  @override
+  String historyRepeats(int count) {
+    return 'Repeat messages: $count';
+  }
+
+  @override
+  String get sosSettingsTitle => 'SOS options';
+
+  @override
+  String get sosSirenTitle => 'Siren while SOS is active';
+
+  @override
+  String get sosSirenSubtitle => 'Plays the alarm sound and vibrates until you mark yourself safe. Needs the app to stay open.';
+
+  @override
+  String get sosRepeatTitle => 'Repeat message';
+
+  @override
+  String get sosRepeatSubtitle => 'Opens a reminder message to your contacts on this schedule while you are not safe.';
+
+  @override
+  String get sosRepeatOff => 'Off';
+
+  @override
+  String sosRepeatEvery(int minutes) {
+    return 'Every $minutes min';
+  }
+
+  @override
+  String get sosRepeatLimitNote => 'Repeats stop after 6 messages or as soon as you mark yourself safe. Each repeat also needs you to press Send.';
+
+  @override
+  String get shakeTitle => 'Shake 3 times to start SOS';
+
+  @override
+  String get shakeSubtitle => 'Works only while Suraksha is open on screen. The 5-second cancel screen still appears, so a bump does not send anything.';
+
+  @override
+  String get shakeUnsupported => 'This phone does not seem to have a motion sensor.';
+
+  @override
+  String sosRepeatNext(String time) {
+    return 'Next repeat message at $time';
+  }
+
+  @override
+  String get sosSirenOn => 'Siren is playing. Mark yourself safe to stop it.';
+
+  @override
+  String get homeHistorySubtitle => 'SOS events saved on this phone';
 }

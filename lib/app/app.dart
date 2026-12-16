@@ -21,6 +21,7 @@ class SurakshaApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: deps.contacts),
         ChangeNotifierProvider.value(value: deps.sos),
         ChangeNotifierProvider.value(value: deps.safeWalk),
+        ChangeNotifierProvider.value(value: deps.shake),
         Provider.value(value: deps.locationPermission),
       ],
       child: Consumer<SettingsController>(

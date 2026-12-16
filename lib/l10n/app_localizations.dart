@@ -648,6 +648,209 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suraksha helps you reach your family quickly, but it does not replace emergency services. Messages need mobile service and can be delayed or fail. Location depends on GPS and phone settings.'**
   String get goodToKnowBody;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS history'**
+
+  String get historyTitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No SOS yet. Events you start are saved on this phone.'**
+
+  String get historyEmpty;
+
+  /// No description provided for @historyTriggerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Started by: {trigger}'**
+
+  String historyTriggerLabel(String trigger);
+
+  /// No description provided for @historyTriggerLongPress.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS button'**
+
+  String get historyTriggerLongPress;
+
+  /// No description provided for @historyTriggerSafeWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe Walk timeout'**
+
+  String get historyTriggerSafeWalk;
+
+  /// No description provided for @historyTriggerShake.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone shake'**
+
+  String get historyTriggerShake;
+
+  /// No description provided for @historyStatusCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'countdown, not sent'**
+
+  String get historyStatusCountdown;
+
+  /// No description provided for @historyStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'preparing'**
+
+  String get historyStatusRunning;
+
+  /// No description provided for @historyStatusComposerOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'message ready, not confirmed sent'**
+
+  String get historyStatusComposerOpened;
+
+  /// No description provided for @historyStatusComposerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'messaging app did not open'**
+
+  String get historyStatusComposerFailed;
+
+  /// No description provided for @historyStatusNoContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'no contacts set'**
+
+  String get historyStatusNoContacts;
+
+  /// No description provided for @historyStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'cancelled before sending'**
+
+  String get historyStatusCancelled;
+
+  /// No description provided for @historyStatusSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'marked safe'**
+
+  String get historyStatusSafe;
+
+  /// No description provided for @historyContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts: {count}'**
+
+  String historyContacts(int count);
+
+  /// No description provided for @historyRepeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat messages: {count}'**
+
+  String historyRepeats(int count);
+
+  /// No description provided for @sosSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS options'**
+
+  String get sosSettingsTitle;
+
+  /// No description provided for @sosSirenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Siren while SOS is active'**
+
+  String get sosSirenTitle;
+
+  /// No description provided for @sosSirenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays the alarm sound and vibrates until you mark yourself safe. Needs the app to stay open.'**
+
+  String get sosSirenSubtitle;
+
+  /// No description provided for @sosRepeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat message'**
+
+  String get sosRepeatTitle;
+
+  /// No description provided for @sosRepeatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a reminder message to your contacts on this schedule while you are not safe.'**
+
+  String get sosRepeatSubtitle;
+
+  /// No description provided for @sosRepeatOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+
+  String get sosRepeatOff;
+
+  /// No description provided for @sosRepeatEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {minutes} min'**
+
+  String sosRepeatEvery(int minutes);
+
+  /// No description provided for @sosRepeatLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats stop after 6 messages or as soon as you mark yourself safe. Each repeat also needs you to press Send.'**
+
+  String get sosRepeatLimitNote;
+
+  /// No description provided for @shakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake 3 times to start SOS'**
+
+  String get shakeTitle;
+
+  /// No description provided for @shakeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Works only while Suraksha is open on screen. The 5-second cancel screen still appears, so a bump does not send anything.'**
+
+  String get shakeSubtitle;
+
+  /// No description provided for @shakeUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone does not seem to have a motion sensor.'**
+
+  String get shakeUnsupported;
+
+  /// No description provided for @sosRepeatNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next repeat message at {time}'**
+
+  String sosRepeatNext(String time);
+
+  /// No description provided for @sosSirenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Siren is playing. Mark yourself safe to stop it.'**
+
+  String get sosSirenOn;
+
+  /// No description provided for @homeHistorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS events saved on this phone'**
+
+  String get homeHistorySubtitle;
 }
 
 class _AppLocalizationsDelegate

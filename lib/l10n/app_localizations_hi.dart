@@ -319,4 +319,101 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get goodToKnowBody =>
       'सुरक्षा आपको परिवार तक जल्दी पहुँचने में मदद करता है, लेकिन यह आपातकालीन सेवाओं का विकल्प नहीं है। संदेशों के लिए मोबाइल सेवा चाहिए और वे देर से पहुँच सकते हैं या विफल हो सकते हैं। लोकेशन GPS और फ़ोन की सेटिंग्स पर निर्भर करती है।';
+
+  @override
+  String get historyTitle => 'SOS इतिहास';
+
+  @override
+  String get historyEmpty => 'अभी कोई SOS नहीं। आपके शुरू किए गए इवेंट इस फ़ोन में सहेजे जाते हैं।';
+
+  @override
+  String historyTriggerLabel(String trigger) {
+    return 'किस कारण से: $trigger';
+  }
+
+  @override
+  String get historyTriggerLongPress => 'SOS बटन';
+
+  @override
+  String get historyTriggerSafeWalk => 'सेफ वॉक का समय पूरा होना';
+
+  @override
+  String get historyTriggerShake => 'फ़ोन हिलाना';
+
+  @override
+  String get historyStatusCountdown => 'काउंटडाउन, भेजा नहीं गया';
+
+  @override
+  String get historyStatusRunning => 'तैयार हो रहा है';
+
+  @override
+  String get historyStatusComposerOpened => 'संदेश तैयार, भेजा जाना पुष्ट नहीं';
+
+  @override
+  String get historyStatusComposerFailed => 'मैसेजिंग ऐप नहीं खुला';
+
+  @override
+  String get historyStatusNoContacts => 'कोई संपर्क नहीं जोड़ा गया';
+
+  @override
+  String get historyStatusCancelled => 'भेजने से पहले रद्द';
+
+  @override
+  String get historyStatusSafe => 'सुरक्षित चिह्नित';
+
+  @override
+  String historyContacts(int count) {
+    return 'संपर्क: $count';
+  }
+
+  @override
+  String historyRepeats(int count) {
+    return 'दोहराए गए संदेश: $count';
+  }
+
+  @override
+  String get sosSettingsTitle => 'SOS विकल्प';
+
+  @override
+  String get sosSirenTitle => 'SOS चालू रहने पर सायरन';
+
+  @override
+  String get sosSirenSubtitle => 'जब तक आप सुरक्षित चिह्नित नहीं करते, अलार्म ध्वनि बजती है और फ़ोन थरथराता है। ऐप खुला रहना चाहिए।';
+
+  @override
+  String get sosRepeatTitle => 'संदेश दोहराएँ';
+
+  @override
+  String get sosRepeatSubtitle => 'जब तक आप सुरक्षित नहीं हैं, इस समय-अंतराल पर संपर्कों को याद दिलाने वाला संदेश खुलता है।';
+
+  @override
+  String get sosRepeatOff => 'बंद';
+
+  @override
+  String sosRepeatEvery(int minutes) {
+    return 'हर $minutes मिनट';
+  }
+
+  @override
+  String get sosRepeatLimitNote => '6 संदेशों के बाद या आपके सुरक्षित चिह्नित करते ही दोहराव रुक जाता है। हर दोहराव में भी भेजें दबाना होता है।';
+
+  @override
+  String get shakeTitle => 'SOS शुरू करने के लिए 3 बार हिलाएँ';
+
+  @override
+  String get shakeSubtitle => 'यह तभी काम करता है जब सुरक्षा स्क्रीन पर खुला हो। 5 सेकंड की रद्द करने वाली स्क्रीन फिर भी आती है, इसलिए टकराने से कुछ नहीं भेजा जाता।';
+
+  @override
+  String get shakeUnsupported => 'इस फ़ोन में मोशन सेंसर नहीं लगता।';
+
+  @override
+  String sosRepeatNext(String time) {
+    return 'अगला दोहराया संदेश $time पर';
+  }
+
+  @override
+  String get sosSirenOn => 'सायरन बज रहा है। रोकने के लिए सुरक्षित चिह्नित करें।';
+
+  @override
+  String get homeHistorySubtitle => 'इस फ़ोन में सहेजे गए SOS इवेंट';
 }

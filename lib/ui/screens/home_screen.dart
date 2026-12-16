@@ -16,6 +16,7 @@ import '../widgets/suraksha_card.dart';
 import 'contacts_screen.dart';
 import 'safe_walk_screen.dart';
 import 'settings_screen.dart';
+import 'sos_history_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -94,6 +95,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       trigger: SosTrigger.longPress,
       contacts: deps.contacts.contacts,
       userName: deps.settings.userName,
+      sirenEnabled: deps.settings.sirenEnabled,
+      repeatEvery: deps.settings.sosRepeatInterval,
     );
   }
 
@@ -238,6 +241,19 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 leading: const Icon(Icons.contacts, size: 32),
                 title: Text(l10n.contactsTitle),
                 subtitle: Text(l10n.contactsSubtitle(contacts.length)),
+              ),
+            ),
+            SurakshaCard(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SosHistoryScreen(),
+                ),
+              ),
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.history, size: 32),
+                title: Text(l10n.historyTitle),
+                subtitle: Text(l10n.homeHistorySubtitle),
               ),
             ),
           ],

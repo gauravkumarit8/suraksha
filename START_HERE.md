@@ -7,7 +7,7 @@ Flutter **3.50.3 stable** (Dart 3.14.3) · Android target/compile SDK **36** · 
 |---|---|
 | `.devcontainer/` | Makes GitHub Codespaces install Java 17, Flutter 3.50.3 and the Android SDK automatically |
 | `scripts/` | `setup_codespace.sh`, `bootstrap_project.sh`, `build_apk.sh`, `patch_android.py`, CI template |
-| `overlay/` | The app code: SOS, emergency contacts, Safe Walk, Call 112, settings, 3 languages, 32 unit tests |
+| `overlay/` | The app code: SOS, emergency contacts, Safe Walk, Call 112, siren, repeats, shake trigger, SOS history, settings, 3 languages, 60 unit tests |
 | `docs/DEVELOPMENT_PLAN.md` | What is done, known limits, policy actions, next sprints |
 
 `flutter create` generates the Android project **inside Codespaces** (so Gradle/AGP/Kotlin versions always match Flutter 3.50.3); our code is applied on top.
@@ -56,10 +56,14 @@ This code was **not compiled against Flutter** before packaging (see the plan do
 4. With a contact: Messaging app opens with the full text (check multi-line, `+` signs, map link). With 2–3 contacts check all numbers appear.
 5. Airplane mode and location off → SOS still completes and says location unavailable.
 6. Deny location → home shows the setup item; SOS still works without location.
-7. "I am safe" opens a separate follow-up message.
+7. "I am safe" opens a separate follow-up message; the siren stops if it was playing.
 8. Safe Walk: start 15 min, press "Add 15 minutes", finish safely. Then let one expire with the app open (use a short test build or wait).
-9. Switch language to हिन्दी and বাংলা; set system font size to maximum; check no clipped text.
-10. Settings → Erase data wipes name, contacts and history.
+9. Siren: Settings → SOS options → Siren on; trigger SOS; the alarm tone loops and the phone vibrates; mark safe → it stops. Try with alarm volume at zero (you should still get vibration).
+10. Repeat: Settings → SOS options → Every 5 min; trigger SOS (composer opens), then wait 5 min with the app open → a reminder message opens again with fresh location/battery. Mark safe → no further messages.
+11. Shake: Settings → turn on "Shake 3 times to start SOS"; go home and shake the phone 3 times → countdown screen appears (cancel it). Put the app in the background and shake → nothing happens. On a phone without an accelerometer the switch is disabled with a note.
+12. Home → SOS history shows the events above with honest wording; Settings → SOS history too.
+13. Switch language to हिन्दी and বাংলা; set system font size to maximum; check no clipped text.
+14. Settings → Erase data wipes name, contacts, SOS history and SOS options (siren/repeat/shake go back to defaults).
 
 ## Before the first Google Play upload
 - `applicationId` is `com.surakshaapp.suraksha`. **It can never change after the first upload.** Decide now (see `docs/DEVELOPMENT_PLAN.md`).

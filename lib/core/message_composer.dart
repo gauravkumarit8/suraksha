@@ -34,15 +34,23 @@ String _who(String? userName) {
 
 /// Builds the SOS SMS. ASCII only, so it stays in the cheaper GSM-7 encoding.
 /// Every time-sensitive value carries the time it was observed.
+///
+/// [repeatNumber] is 1 for the first repeat message, 2 for the second, etc.
 String composeSosMessage({
   required String? userName,
   required DateTime now,
   LocationSnapshot? location,
   int? batteryPercent,
   DateTime? batteryObservedAt,
+  int? repeatNumber,
 }) {
   final who = _who(userName);
-  final lines = <String>['SOS - $who needs help.'];
+  final isRepeat = repeatNumber != null && repeatNumber > 0;
+  final lines = <String>[
+    isRepeat
+        ? 'SOS REMINDER $repeatNumber - $who still needs help.'
+        : 'SOS - $who needs help.',
+  ];
 
   if (location == null) {
     lines.add('Location: not available.');

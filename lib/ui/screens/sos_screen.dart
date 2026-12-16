@@ -170,6 +170,22 @@ class _Progress extends StatelessWidget {
             ],
           ),
         ),
+        if (state.sirenOn)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              l10n.sosSirenOn,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+          ),
+        if (state.nextRepeatAt != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              l10n.sosRepeatNext(formatClock(state.nextRepeatAt!)),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
         const SizedBox(height: 12),
         if (finished && e != null && e.contactCount > 0)
           OutlinedButton.icon(

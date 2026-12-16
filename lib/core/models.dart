@@ -1,4 +1,4 @@
-enum SosTrigger { longPress, safeWalkTimeout }
+enum SosTrigger { longPress, safeWalkTimeout, shake }
 
 enum SosStatus {
   countdown,
@@ -101,6 +101,7 @@ class SosEvent {
     required this.status,
     required this.contactCount,
     this.composerOpened = false,
+    this.repeatCount = 0,
     this.locationKind,
     this.location,
     this.batteryPercent,
@@ -113,6 +114,9 @@ class SosEvent {
   final SosStatus status;
   final int contactCount;
 
+  /// How many follow-up repeat messages were opened for this event.
+  final int repeatCount;
+
   /// True once the system SMS composer was handed to Android. This is NOT
   /// proof that the message was sent or delivered.
   final bool composerOpened;
@@ -124,6 +128,7 @@ class SosEvent {
   SosEvent copyWith({
     SosStatus? status,
     bool? composerOpened,
+    int? repeatCount,
     LocationKind? locationKind,
     LocationSnapshot? location,
     int? batteryPercent,
@@ -135,6 +140,7 @@ class SosEvent {
     status: status ?? this.status,
     contactCount: contactCount,
     composerOpened: composerOpened ?? this.composerOpened,
+    repeatCount: repeatCount ?? this.repeatCount,
     locationKind: locationKind ?? this.locationKind,
     location: location ?? this.location,
     batteryPercent: batteryPercent ?? this.batteryPercent,
@@ -148,6 +154,7 @@ class SosEvent {
     'status': status.name,
     'contactCount': contactCount,
     'composerOpened': composerOpened,
+    'repeats': repeatCount,
     'locationKind': locationKind?.name,
     'location': location?.toJson(),
     'battery': batteryPercent,
@@ -165,6 +172,7 @@ class SosEvent {
     status: _enumByName(SosStatus.values, json['status'], SosStatus.running),
     contactCount: (json['contactCount'] as num?)?.toInt() ?? 0,
     composerOpened: json['composerOpened'] as bool? ?? false,
+    repeatCount: (json['repeats'] as num?)?.toInt() ?? 0,
     locationKind: json['locationKind'] == null
         ? null
         : _enumByName(

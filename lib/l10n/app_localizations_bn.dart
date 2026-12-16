@@ -320,4 +320,101 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get goodToKnowBody =>
       'সুরক্ষা আপনাকে দ্রুত পরিবারের কাছে পৌঁছাতে সাহায্য করে, কিন্তু এটি জরুরি পরিষেবার বিকল্প নয়। বার্তা পাঠাতে মোবাইল পরিষেবা লাগে এবং তা দেরিতে পৌঁছাতে বা ব্যর্থ হতে পারে। লোকেশন GPS ও ফোনের সেটিংসের উপর নির্ভর করে।';
+
+  @override
+  String get historyTitle => 'SOS ইতিহাস';
+
+  @override
+  String get historyEmpty => 'এখনও কোনো SOS নেই। আপনি শুরু করা ইভেন্ট এই ফোনে সংরক্ষিত হয়।';
+
+  @override
+  String historyTriggerLabel(String trigger) {
+    return 'যেভাবে শুরু: $trigger';
+  }
+
+  @override
+  String get historyTriggerLongPress => 'SOS বোতাম';
+
+  @override
+  String get historyTriggerSafeWalk => 'সেফ ওয়াকের সময় শেষ';
+
+  @override
+  String get historyTriggerShake => 'ফোন ঝাঁকানো';
+
+  @override
+  String get historyStatusCountdown => 'কাউন্টডাউন, পাঠানো হয়নি';
+
+  @override
+  String get historyStatusRunning => 'প্রস্তুত হচ্ছে';
+
+  @override
+  String get historyStatusComposerOpened => 'বার্তা তৈরি, পাঠানো নিশ্চিত নয়';
+
+  @override
+  String get historyStatusComposerFailed => 'মেসেজিং অ্যাপ খোলেনি';
+
+  @override
+  String get historyStatusNoContacts => 'কোনো যোগাযোগ যোগ করা হয়নি';
+
+  @override
+  String get historyStatusCancelled => 'পাঠানোর আগে বাতিল';
+
+  @override
+  String get historyStatusSafe => 'নিরাপদ হিসেবে চিহ্নিত';
+
+  @override
+  String historyContacts(int count) {
+    return 'যোগাযোগ: $count';
+  }
+
+  @override
+  String historyRepeats(int count) {
+    return 'পুনরাবৃত্ত বার্তা: $count';
+  }
+
+  @override
+  String get sosSettingsTitle => 'SOS বিকল্প';
+
+  @override
+  String get sosSirenTitle => 'SOS চালু থাকলে সাইরেন';
+
+  @override
+  String get sosSirenSubtitle => 'আপনি নিরাপদ হিসেবে চিহ্নিত না করা পর্যন্ত অ্যালার্ম বাজে ও ফোন কাঁপে। অ্যাপ খোলা থাকা দরকার।';
+
+  @override
+  String get sosRepeatTitle => 'বার্তা পুনরাবৃত্তি';
+
+  @override
+  String get sosRepeatSubtitle => 'আপনি নিরাপদ না হওয়া পর্যন্ত এই সময়পর্বে যোগাযোগদের জন্য মনে করিয়ে দেওয়ার বার্তা খোলে।';
+
+  @override
+  String get sosRepeatOff => 'বন্ধ';
+
+  @override
+  String sosRepeatEvery(int minutes) {
+    return 'প্রতি $minutes মিনিটে';
+  }
+
+  @override
+  String get sosRepeatLimitNote => '৬টি বার্তার পরে বা আপনি নিরাপদ হিসেবে চিহ্নিত করলেই পুনরাবৃত্তি থেমে যায়। প্রতিটি বার্তায় পাঠান চাপতে হয়।';
+
+  @override
+  String get shakeTitle => 'SOS শুরু করতে 3 বার ঝাঁকান';
+
+  @override
+  String get shakeSubtitle => 'এটি কেবল তখনই কাজ করে যখন সুরক্ষা স্ক্রিনে খোলা থাকে। ৫ সেকেন্ডের বাতিল স্ক্রিন তবুও আসে, তাই ধাক্কা লাগলে কিছু পাঠানো হয় না।';
+
+  @override
+  String get shakeUnsupported => 'এই ফোনে মোশন সেন্সর নেই বলে মনে হচ্ছে।';
+
+  @override
+  String sosRepeatNext(String time) {
+    return 'পরবর্তী পুনরাবৃত্ত বার্তা $time-এ';
+  }
+
+  @override
+  String get sosSirenOn => 'সাইরেন বাজছে। থামাতে নিরাপদ হিসেবে চিহ্নিত করুন।';
+
+  @override
+  String get homeHistorySubtitle => 'এই ফোনে সংরক্ষিত SOS ইভেন্ট';
 }

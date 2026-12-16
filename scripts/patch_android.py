@@ -13,10 +13,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "android/app/src/main/AndroidManifest.xml"
 MARK = "<!-- suraksha:patched -->"
 
-PERMISSIONS = """    <!-- Suraksha permissions (PRD section 10). Nothing else is requested. -->
+PERMISSIONS = """    <!-- Suraksha permissions (PRD section 10). VIBRATE is for the SOS siren. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
     <!-- Deliberately NOT requested: SEND_SMS, READ_SMS, RECEIVE_SMS,
          READ_CONTACTS, ACCESS_BACKGROUND_LOCATION, CAMERA, RECORD_AUDIO,
          SYSTEM_ALERT_WINDOW, BIND_DEVICE_ADMIN, BIND_ACCESSIBILITY_SERVICE. -->

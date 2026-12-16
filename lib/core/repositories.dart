@@ -8,6 +8,9 @@ const _contactsKey = 'contacts_v1';
 const _sosKey = 'sos_events_v1';
 const _nameKey = 'profile_name_v1';
 const _localeKey = 'locale_v1';
+const _sirenKey = 'siren_enabled_v1';
+const _repeatKey = 'sos_repeat_minutes_v1';
+const _shakeKey = 'shake_enabled_v1';
 
 /// Runs jobs one after another so read-modify-write cycles never interleave.
 class _Serial {
@@ -114,9 +117,36 @@ class SettingsRepository {
   Future<void> saveLocaleCode(String? code) =>
       code == null ? _store.delete(_localeKey) : _store.write(_localeKey, code);
 
+  /// Local audible siren during an SOS. On by default.
+  Future<bool> loadSirenEnabled() async =>
+      (await _store.read(_sirenKey)) != 'false';
+  Future<void> saveSirenEnabled(bool value) =>
+      _store.write(_sirenKey, value ? 'true' : 'false');
+
+  /// Minutes between repeat messages while an SOS is active. 0 = off.
+  /// Default matches the PRD proposal: every 10 minutes.
+  Future<int> loadSosRepeatMinutes() async {
+    final raw = await _store.read(_repeatKey);
+    final parsed = raw == null ? null : int.tryParse(raw);
+    return parsed == null || parsed < 0 ? 10 : parsed;
+  }
+
+  Future<void> saveSosRepeatMinutes(int minutes) =>
+      _store.write(_repeatKey, minutes.toString());
+
+  /// Shake-three-times trigger. Off by default: it only works while the app is
+  /// open and should be an explicit choice.
+  Future<bool> loadShakeEnabled() async =>
+      (await _store.read(_shakeKey)) == 'true';
+  Future<void> saveShakeEnabled(bool value) =>
+      _store.write(_shakeKey, value ? 'true' : 'false');
+
   Future<void> clear() async {
     await _store.delete(_nameKey);
     await _store.delete(_localeKey);
+    await _store.delete(_sirenKey);
+    await _store.delete(_repeatKey);
+    await _store.delete(_shakeKey);
   }
 }
 
@@ -127,6 +157,9 @@ Future<void> eraseAllLocalData(KeyValueStore store) async {
     _sosKey,
     _nameKey,
     _localeKey,
+    _sirenKey,
+    _repeatKey,
+    _shakeKey,
     'safe_walk_v1', // SafeWalkRepository.storageKey
   ]) {
     await store.delete(k);
