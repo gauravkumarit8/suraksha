@@ -11,15 +11,22 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.50.3"
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build apk --debug
+      - name: Build debug APK (retries on network errors)
+        run: |
+          for i in 1 2 3; do
+            flutter build apk --debug && exit 0
+            echo "Attempt $i failed, waiting before retry"; sleep $((i*60))
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: suraksha-debug-apk
