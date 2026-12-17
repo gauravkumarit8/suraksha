@@ -22,6 +22,9 @@ dependencies:
   battery_plus: any
   url_launcher: any
   flutter_secure_storage: any
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  device_info_plus: ^13.3.0
 
 dev_dependencies:
   flutter_test:

@@ -648,6 +648,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suraksha helps you reach your family quickly, but it does not replace emergency services. Messages need mobile service and can be delayed or fail. Location depends on GPS and phone settings.'**
   String get goodToKnowBody;
+
+  /// No description provided for @walkReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you safe?'**
+  String get walkReminderTitle;
+
+  /// No description provided for @walkReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Safe Walk time is up. Open Suraksha now. An SOS message will be prepared unless you cancel.'**
+  String get walkReminderBody;
+
+  /// No description provided for @reminderRationaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind you when time is up?'**
+  String get reminderRationaleTitle;
+
+  /// No description provided for @reminderRationaleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Suraksha can show a notification when your Safe Walk ends, even if the app is closed. Without it, nothing happens until you open the app again.'**
+  String get reminderRationaleBody;
+
+  /// No description provided for @homeHealthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check settings that keep alerts working'**
+  String get homeHealthSubtitle;
+
+  /// No description provided for @healthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Suraksha working'**
+  String get healthTitle;
+
+  /// No description provided for @healthIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones stop apps in the background to save battery. These checks help Suraksha work when you need it.'**
+  String get healthIntro;
+
+  /// No description provided for @healthLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission'**
+  String get healthLocation;
+
+  /// No description provided for @healthNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get healthNotifications;
+
+  /// No description provided for @healthOk.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get healthOk;
+
+  /// No description provided for @healthNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get healthNeedsAttention;
+
+  /// No description provided for @healthBatteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery settings for your phone'**
+  String get healthBatteryTitle;
+
+  /// No description provided for @healthStepsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu names differ between phone models and Android versions.'**
+  String get healthStepsNote;
+
+  /// No description provided for @healthStepsGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → Apps → Suraksha → Battery → choose Unrestricted (or No restrictions).'**
+  String get healthStepsGeneric;
+
+  /// No description provided for @healthStepsXiaomi.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → Apps → Manage apps → Suraksha → turn on Autostart, then Battery saver → No restrictions.'**
+  String get healthStepsXiaomi;
+
+  /// No description provided for @healthStepsSamsung.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → Apps → Suraksha → Battery → Unrestricted. Also turn off Put unused apps to sleep for Suraksha.'**
+  String get healthStepsSamsung;
+
+  /// No description provided for @healthStepsVivoOppo.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings → Battery (or App battery management) → Suraksha → allow background activity. Also allow Auto-launch or Autostart for Suraksha if you see it.'**
+  String get healthStepsVivoOppo;
 }
 
 class _AppLocalizationsDelegate

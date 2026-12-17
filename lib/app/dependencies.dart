@@ -6,6 +6,7 @@ import '../platform/battery_source.dart';
 import '../platform/geo_location_source.dart';
 import '../platform/secure_store.dart';
 import '../platform/url_launcher_messenger.dart';
+import '../platform/walk_reminder.dart';
 import '../state/contacts_controller.dart';
 import '../state/safe_walk_controller.dart';
 import '../state/settings_controller.dart';
@@ -23,6 +24,7 @@ class AppDependencies {
     required this.locationPermission,
     required this.messenger,
     required this.sosRepository,
+    required this.walkReminder,
   });
 
   final KeyValueStore store;
@@ -33,6 +35,7 @@ class AppDependencies {
   final LocationPermissionService locationPermission;
   final MessageLauncher messenger;
   final SosRepository sosRepository;
+  final LocalNotificationWalkReminder walkReminder;
 
   static Future<AppDependencies> create() async {
     final store = SecureKeyValueStore();
@@ -48,9 +51,11 @@ class AppDependencies {
       launcher: messenger,
     );
 
+    final walkReminder = LocalNotificationWalkReminder();
     late final SafeWalkController safeWalk;
     safeWalk = SafeWalkController(
       repository: SafeWalkRepository(store),
+      reminder: walkReminder,
       onTimeout: (finished) {
         final contact = finished.contact;
         AppNavigator.showSos();
@@ -73,6 +78,7 @@ class AppDependencies {
       locationPermission: LocationPermissionService(),
       messenger: messenger,
       sosRepository: sosRepo,
+      walkReminder: walkReminder,
     );
   }
 

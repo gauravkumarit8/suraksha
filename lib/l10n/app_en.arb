@@ -175,5 +175,22 @@
   },
   "madeInKolkata": "Made in Kolkata",
   "goodToKnowTitle": "Good to know",
-  "goodToKnowBody": "Suraksha helps you reach your family quickly, but it does not replace emergency services. Messages need mobile service and can be delayed or fail. Location depends on GPS and phone settings."
+  "goodToKnowBody": "Suraksha helps you reach your family quickly, but it does not replace emergency services. Messages need mobile service and can be delayed or fail. Location depends on GPS and phone settings.",
+  "walkReminderTitle": "Are you safe?",
+  "walkReminderBody": "Your Safe Walk time is up. Open Suraksha now. An SOS message will be prepared unless you cancel.",
+  "reminderRationaleTitle": "Remind you when time is up?",
+  "reminderRationaleBody": "Suraksha can show a notification when your Safe Walk ends, even if the app is closed. Without it, nothing happens until you open the app again.",
+  "homeHealthSubtitle": "Check settings that keep alerts working",
+  "healthTitle": "Keep Suraksha working",
+  "healthIntro": "Some phones stop apps in the background to save battery. These checks help Suraksha work when you need it.",
+  "healthLocation": "Location permission",
+  "healthNotifications": "Notifications",
+  "healthOk": "On",
+  "healthNeedsAttention": "Needs attention",
+  "healthBatteryTitle": "Battery settings for your phone",
+  "healthStepsNote": "Menu names differ between phone models and Android versions.",
+  "healthStepsGeneric": "Settings → Apps → Suraksha → Battery → choose Unrestricted (or No restrictions).",
+  "healthStepsXiaomi": "Settings → Apps → Manage apps → Suraksha → turn on Autostart, then Battery saver → No restrictions.",
+  "healthStepsSamsung": "Settings → Apps → Suraksha → Battery → Unrestricted. Also turn off Put unused apps to sleep for Suraksha.",
+  "healthStepsVivoOppo": "Settings → Battery (or App battery management) → Suraksha → allow background activity. Also allow Auto-launch or Autostart for Suraksha if you see it."
 }

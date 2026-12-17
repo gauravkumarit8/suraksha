@@ -8,6 +8,9 @@ class SettingsController extends ChangeNotifier {
 
   String _userName = '';
   String? _localeCode;
+  bool _notificationsAsked = false;
+
+  bool get notificationsAsked => _notificationsAsked;
 
   String get userName => _userName;
 
@@ -18,6 +21,7 @@ class SettingsController extends ChangeNotifier {
   Future<void> load() async {
     _userName = await _repo.loadName();
     _localeCode = await _repo.loadLocaleCode();
+    _notificationsAsked = await _repo.loadNotificationsAsked();
     notifyListeners();
   }
 
@@ -25,6 +29,11 @@ class SettingsController extends ChangeNotifier {
     _userName = name.trim();
     notifyListeners();
     await _repo.saveName(_userName);
+  }
+
+  Future<void> markNotificationsAsked() async {
+    _notificationsAsked = true;
+    await _repo.saveNotificationsAsked();
   }
 
   Future<void> setLocaleCode(String? code) async {

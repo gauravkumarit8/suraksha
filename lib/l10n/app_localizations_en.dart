@@ -320,4 +320,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get goodToKnowBody =>
       'Suraksha helps you reach your family quickly, but it does not replace emergency services. Messages need mobile service and can be delayed or fail. Location depends on GPS and phone settings.';
+
+  @override
+  String get walkReminderTitle => 'Are you safe?';
+
+  @override
+  String get walkReminderBody =>
+      'Your Safe Walk time is up. Open Suraksha now. An SOS message will be prepared unless you cancel.';
+
+  @override
+  String get reminderRationaleTitle => 'Remind you when time is up?';
+
+  @override
+  String get reminderRationaleBody =>
+      'Suraksha can show a notification when your Safe Walk ends, even if the app is closed. Without it, nothing happens until you open the app again.';
+
+  @override
+  String get homeHealthSubtitle => 'Check settings that keep alerts working';
+
+  @override
+  String get healthTitle => 'Keep Suraksha working';
+
+  @override
+  String get healthIntro =>
+      'Some phones stop apps in the background to save battery. These checks help Suraksha work when you need it.';
+
+  @override
+  String get healthLocation => 'Location permission';
+
+  @override
+  String get healthNotifications => 'Notifications';
+
+  @override
+  String get healthOk => 'On';
+
+  @override
+  String get healthNeedsAttention => 'Needs attention';
+
+  @override
+  String get healthBatteryTitle => 'Battery settings for your phone';
+
+  @override
+  String get healthStepsNote =>
+      'Menu names differ between phone models and Android versions.';
+
+  @override
+  String get healthStepsGeneric =>
+      'Settings → Apps → Suraksha → Battery → choose Unrestricted (or No restrictions).';
+
+  @override
+  String get healthStepsXiaomi =>
+      'Settings → Apps → Manage apps → Suraksha → turn on Autostart, then Battery saver → No restrictions.';
+
+  @override
+  String get healthStepsSamsung =>
+      'Settings → Apps → Suraksha → Battery → Unrestricted. Also turn off Put unused apps to sleep for Suraksha.';
+
+  @override
+  String get healthStepsVivoOppo =>
+      'Settings → Battery (or App battery management) → Suraksha → allow background activity. Also allow Auto-launch or Autostart for Suraksha if you see it.';
 }

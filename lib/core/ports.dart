@@ -38,3 +38,17 @@ abstract class KeyValueStore {
   Future<void> write(String key, String value);
   Future<void> delete(String key);
 }
+
+/// A reminder shown by the phone's notification system, even if the app is
+/// closed. It can only prompt the person; it cannot send anything by itself.
+abstract class WalkReminder {
+  Future<bool> isAllowed();
+
+  /// Shows Android's notification permission prompt (Android 13+).
+  Future<bool> requestPermission();
+
+  /// Replaces any earlier reminder.
+  Future<void> schedule(DateTime at);
+
+  Future<void> cancel();
+}

@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/models.dart';
+import '../../core/ports.dart';
 import '../../core/safe_walk_engine.dart';
 import '../../state/contacts_controller.dart';
+import '../../state/settings_controller.dart';
 import '../../state/safe_walk_controller.dart';
 import '../l10n_x.dart';
 import '../widgets/suraksha_card.dart';
@@ -27,6 +29,40 @@ class _SafeWalkScreenState extends State<SafeWalkScreen> {
   void dispose() {
     _destination.dispose();
     super.dispose();
+  }
+
+  Future<void> _start(SafeWalkController walk, EmergencyContact contact) async {
+    final reminder = context.read<WalkReminder>();
+    final settings = context.read<SettingsController>();
+    // Explain first, then show Android's prompt. Asked only once.
+    if (!settings.notificationsAsked && !await reminder.isAllowed()) {
+      if (!mounted) return;
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(ctx.l10n.reminderRationaleTitle),
+          content: Text(ctx.l10n.reminderRationaleBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(ctx.l10n.notNow),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(ctx.l10n.allow),
+            ),
+          ],
+        ),
+      );
+      await settings.markNotificationsAsked();
+      if (ok == true) await reminder.requestPermission();
+    }
+    if (!mounted) return;
+    walk.start(
+      duration: Duration(minutes: _minutes),
+      contact: contact,
+      destination: _destination.text,
+    );
   }
 
   @override
@@ -157,11 +193,7 @@ class _SafeWalkScreenState extends State<SafeWalkScreen> {
         FilledButton.icon(
           icon: const Icon(Icons.directions_walk),
           label: Text(l10n.safeWalkStart),
-          onPressed: () => walk.start(
-            duration: Duration(minutes: _minutes),
-            contact: selected,
-            destination: _destination.text,
-          ),
+          onPressed: () => _start(walk, selected),
         ),
       ],
     );

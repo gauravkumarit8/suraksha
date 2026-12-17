@@ -319,4 +319,63 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get goodToKnowBody =>
       'सुरक्षा आपको परिवार तक जल्दी पहुँचने में मदद करता है, लेकिन यह आपातकालीन सेवाओं का विकल्प नहीं है। संदेशों के लिए मोबाइल सेवा चाहिए और वे देर से पहुँच सकते हैं या विफल हो सकते हैं। लोकेशन GPS और फ़ोन की सेटिंग्स पर निर्भर करती है।';
+
+  @override
+  String get walkReminderTitle => 'क्या आप सुरक्षित हैं?';
+
+  @override
+  String get walkReminderBody =>
+      'आपकी सेफ वॉक का समय पूरा हो गया। अभी सुरक्षा खोलें। आप रद्द नहीं करेंगे तो SOS संदेश तैयार हो जाएगा।';
+
+  @override
+  String get reminderRationaleTitle => 'समय पूरा होने पर याद दिलाएँ?';
+
+  @override
+  String get reminderRationaleBody =>
+      'सुरक्षा सेफ वॉक खत्म होने पर नोटिफिकेशन दिखा सकता है, भले ही ऐप बंद हो। इसके बिना, ऐप दोबारा खोलने तक कुछ नहीं होगा।';
+
+  @override
+  String get homeHealthSubtitle => 'अलर्ट चालू रखने वाली सेटिंग्स जाँचें';
+
+  @override
+  String get healthTitle => 'सुरक्षा को चालू रखें';
+
+  @override
+  String get healthIntro =>
+      'कुछ फ़ोन बैटरी बचाने के लिए बैकग्राउंड में ऐप बंद कर देते हैं। ये जाँचें ज़रूरत के समय सुरक्षा को काम करने में मदद करती हैं।';
+
+  @override
+  String get healthLocation => 'लोकेशन की अनुमति';
+
+  @override
+  String get healthNotifications => 'नोटिफिकेशन';
+
+  @override
+  String get healthOk => 'चालू';
+
+  @override
+  String get healthNeedsAttention => 'ध्यान दें';
+
+  @override
+  String get healthBatteryTitle => 'आपके फ़ोन की बैटरी सेटिंग्स';
+
+  @override
+  String get healthStepsNote =>
+      'मेन्यू के नाम फ़ोन मॉडल और Android संस्करण के अनुसार अलग हो सकते हैं।';
+
+  @override
+  String get healthStepsGeneric =>
+      'सेटिंग्स → ऐप्स → सुरक्षा → बैटरी → अप्रतिबंधित (या कोई प्रतिबंध नहीं) चुनें।';
+
+  @override
+  String get healthStepsXiaomi =>
+      'सेटिंग्स → ऐप्स → ऐप्स प्रबंधित करें → सुरक्षा → ऑटोस्टार्ट चालू करें, फिर बैटरी सेवर → कोई प्रतिबंध नहीं।';
+
+  @override
+  String get healthStepsSamsung =>
+      'सेटिंग्स → ऐप्स → सुरक्षा → बैटरी → अप्रतिबंधित। साथ ही सुरक्षा के लिए अनुपयोगी ऐप्स को स्लीप में डालें बंद करें।';
+
+  @override
+  String get healthStepsVivoOppo =>
+      'सेटिंग्स → बैटरी (या ऐप बैटरी प्रबंधन) → सुरक्षा → बैकग्राउंड गतिविधि की अनुमति दें। अगर दिखे तो सुरक्षा के लिए ऑटो-लॉन्च या ऑटोस्टार्ट भी चालू करें।';
 }

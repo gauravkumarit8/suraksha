@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../core/models.dart';
+import '../core/ports.dart';
 import '../core/safe_walk_engine.dart';
 import '../core/safe_walk_store.dart';
 
@@ -8,11 +9,13 @@ class SafeWalkController extends ChangeNotifier {
   SafeWalkController({
     required void Function(SafeWalkState) onTimeout,
     SafeWalkRepository? repository,
+    WalkReminder? reminder,
   }) {
     _engine = SafeWalkEngine(
       onChange: notifyListeners,
       onTimeout: onTimeout,
       repository: repository,
+      reminder: reminder,
     );
   }
 

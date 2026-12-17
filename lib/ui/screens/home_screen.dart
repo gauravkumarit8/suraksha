@@ -14,6 +14,7 @@ import '../l10n_x.dart';
 import '../widgets/sos_button.dart';
 import '../widgets/suraksha_card.dart';
 import 'contacts_screen.dart';
+import 'health_screen.dart';
 import 'safe_walk_screen.dart';
 import 'settings_screen.dart';
 
@@ -238,6 +239,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 leading: const Icon(Icons.contacts, size: 32),
                 title: Text(l10n.contactsTitle),
                 subtitle: Text(l10n.contactsSubtitle(contacts.length)),
+              ),
+            ),
+            SurakshaCard(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const HealthScreen()),
+              ),
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.health_and_safety, size: 32),
+                title: Text(l10n.healthTitle),
+                subtitle: Text(l10n.homeHealthSubtitle),
               ),
             ),
           ],

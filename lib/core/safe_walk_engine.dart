@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'models.dart';
+import 'ports.dart';
 import 'safe_walk_store.dart';
 
 enum SafeWalkPhase { idle, active, timedOut }
@@ -42,17 +43,20 @@ class SafeWalkEngine {
     required void Function() onChange,
     required void Function(SafeWalkState finished) onTimeout,
     SafeWalkRepository? repository,
+    WalkReminder? reminder,
     DateTime Function()? now,
     Duration tickEvery = const Duration(seconds: 1),
   }) : _onChange = onChange,
        _onTimeout = onTimeout,
        _repo = repository,
+       _reminder = reminder,
        _now = now ?? DateTime.now,
        _tickEvery = tickEvery;
 
   final void Function() _onChange;
   final void Function(SafeWalkState finished) _onTimeout;
   final SafeWalkRepository? _repo;
+  final WalkReminder? _reminder;
   final DateTime Function() _now;
   final Duration _tickEvery;
 
@@ -95,6 +99,19 @@ class SafeWalkEngine {
     _enqueue(repo.clear);
   }
 
+  void _remind() {
+    final reminder = _reminder;
+    final end = _state.endsAt;
+    if (reminder == null || end == null) return;
+    _enqueue(() => reminder.schedule(end));
+  }
+
+  void _unremind() {
+    final reminder = _reminder;
+    if (reminder == null) return;
+    _enqueue(reminder.cancel);
+  }
+
   Duration get remaining => _state.remaining(_now());
 
   void _startTimer() {
@@ -116,6 +133,7 @@ class SafeWalkEngine {
       contact: contact,
     );
     _save();
+    _remind();
     _startTimer();
     _onChange();
   }
@@ -129,6 +147,7 @@ class SafeWalkEngine {
       contact: _state.contact,
     );
     _save();
+    _remind();
     _onChange();
   }
 
@@ -137,6 +156,7 @@ class SafeWalkEngine {
     _timer = null;
     _state = const SafeWalkState();
     _clearSaved();
+    _unremind();
     _onChange();
   }
 
@@ -158,6 +178,7 @@ class SafeWalkEngine {
     // The SOS flow owns the alert from here; forget the saved walk so a
     // restart can never raise the same alert twice.
     _clearSaved();
+    _unremind();
     _onChange();
     _onTimeout(_state);
   }
@@ -185,6 +206,7 @@ class SafeWalkEngine {
         destination: snap.destination,
         contact: snap.contact,
       );
+      _remind();
       _startTimer();
       _onChange();
     } else {
@@ -195,6 +217,7 @@ class SafeWalkEngine {
         contact: snap.contact,
       );
       _clearSaved();
+      _unremind();
       _onChange();
       _onTimeout(_state);
     }
