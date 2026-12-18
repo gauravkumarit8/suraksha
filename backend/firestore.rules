@@ -1,0 +1,237 @@
+rules_version = '2';
+
+// Suraksha security rules.
+//
+// Principles (PRD section 9):
+//  - Default deny. Everything not listed below is closed.
+//  - Sensitive state (links, sharing grants, premium, alerts, invites, rate
+//    limits) is written ONLY by Cloud Functions (admin SDK bypasses rules).
+//  - Family members see another person's data only while a sharing grant is
+//    "active" AND the owner switched the matching flag on:
+//      locationConsent -> location,   sosAlerts -> SOS events
+//    Linking alone shares nothing.
+//  - Owners can switch flags off or delete a grant at any time.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
+
+    function keysOnly(allowed) { return request.resource.data.keys().hasOnly(allowed); }
+    function keysAll(required) { return request.resource.data.keys().hasAll(required); }
+    function changedOnly(allowed) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowed);
+    }
+
+    function isStr(v, maxLen) { return v is string && v.size() > 0 && v.size() <= maxLen; }
+    function isIntIn(v, lo, hi) { return v is int && v >= lo && v <= hi; }
+    function recentTime(t) {
+      return t is timestamp
+        && t <= request.time + duration.value(5, 'm')
+        && t >= request.time - duration.value(7, 'd');
+    }
+    function optionalServerTime(d) {
+      return !('updatedAt' in d) || d.updatedAt == request.time;
+    }
+
+    function grantPath(owner, viewer) {
+      return /databases/$(database)/documents/users/$(owner)/sharing/$(viewer);
+    }
+    // exists() first: a missing grant is a clean "no", never an error.
+    function isActiveViewer(owner) {
+      return signedIn()
+        && exists(grantPath(owner, request.auth.uid))
+        && get(grantPath(owner, request.auth.uid)).data.status == 'active';
+    }
+    function grantAllows(owner, flag) {
+      return isActiveViewer(owner)
+        && get(grantPath(owner, request.auth.uid)).data.get(flag, false) == true;
+    }
+
+    function validLat(v) { return v is number && v >= -90 && v <= 90; }
+    function validLng(v) { return v is number && v >= -180 && v <= 180; }
+    function validAccuracy(d) {
+      return !('accuracy' in d) || (d.accuracy is number && d.accuracy >= 0 && d.accuracy <= 100000);
+    }
+
+    // ---------- users ----------
+    function validProfile(d) {
+      return (!('name' in d) || isStr(d.name, 80))
+        && (!('language' in d) || d.language in ['en', 'hi', 'bn']);
+    }
+
+    match /users/{uid} {
+      allow get: if isUser(uid) || isActiveViewer(uid);
+      allow list: if false;
+      allow create: if isUser(uid)
+        && keysOnly(['name', 'role', 'language', 'createdAt'])
+        && keysAll(['role', 'createdAt'])
+        && request.resource.data.role in ['child', 'parent', 'self']
+        && request.resource.data.createdAt == request.time
+        && validProfile(request.resource.data);
+      // role and createdAt can never change after creation
+      allow update: if isUser(uid)
+        && changedOnly(['name', 'language'])
+        && validProfile(request.resource.data);
+      allow delete: if false; // account deletion runs through a Cloud Function
+
+      // Who the owner shares with, and what. Created only by Cloud Functions.
+      match /sharing/{viewerUid} {
+        allow get: if isUser(uid) || isUser(viewerUid);
+        allow list: if isUser(uid);
+        allow create: if false;
+        allow update: if isUser(uid)
+          && changedOnly(['locationConsent', 'sosAlerts', 'updatedAt'])
+          && request.resource.data.locationConsent is bool
+          && request.resource.data.sosAlerts is bool
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if isUser(uid);
+      }
+
+      // Push tokens for this person's own phones.
+      match /devices/{deviceId} {
+        allow read, delete: if isUser(uid);
+        allow create, update: if isUser(uid)
+          && keysOnly(['fcmToken', 'platform', 'updatedAt'])
+          && keysAll(['fcmToken', 'updatedAt'])
+          && isStr(request.resource.data.fcmToken, 4096)
+          && request.resource.data.updatedAt == request.time
+          && (!('platform' in request.resource.data) || request.resource.data.platform == 'android');
+      }
+    }
+
+    // ---------- family links (read-only for clients) ----------
+    match /links/{linkId} {
+      allow get, list: if signedIn()
+        && (request.auth.uid == resource.data.childId || request.auth.uid == resource.data.parentId);
+      allow write: if false;
+    }
+
+    // ---------- SOS events ----------
+    function validSosLocation(m) {
+      return m is map
+        && m.keys().hasOnly(['lat', 'lng', 'accuracy', 'timestamp', 'isLastKnown'])
+        && m.keys().hasAll(['lat', 'lng', 'timestamp'])
+        && validLat(m.lat) && validLng(m.lng)
+        && validAccuracy(m)
+        && m.timestamp is timestamp
+        && m.timestamp <= request.time + duration.value(5, 'm')
+        && (!('isLastKnown' in m) || m.isLastKnown is bool);
+    }
+    function validSosOptional(d) {
+      return (!('status' in d) || d.status in ['countdown', 'running', 'composerOpened', 'composerFailed', 'noContacts', 'cancelled', 'safe'])
+        && (!('contactCount' in d) || isIntIn(d.contactCount, 0, 10))
+        && (!('composerOpened' in d) || d.composerOpened is bool)
+        && (!('locationKind' in d) || d.locationKind in ['live', 'lastKnown', 'unavailable', 'permissionDenied', 'serviceDisabled'])
+        && (!('batteryPercent' in d) || isIntIn(d.batteryPercent, 0, 100))
+        && (!('lastLocation' in d) || validSosLocation(d.lastLocation))
+        && optionalServerTime(d);
+    }
+
+    match /sos/{sosId} {
+      // Family reads a single SOS only if the owner switched "SOS alerts" on.
+      allow get: if isUser(resource.data.userId) || grantAllows(resource.data.userId, 'sosAlerts');
+      allow list: if isUser(resource.data.userId);
+
+      // The id is chosen by the phone (stable), so retries do not duplicate.
+      // createdAt is the phone's own timestamp so an identical retry is a no-op.
+      allow create: if isUser(request.resource.data.userId)
+        && keysOnly(['userId', 'trigger', 'active', 'startTime', 'status', 'contactCount',
+                     'composerOpened', 'locationKind', 'batteryPercent', 'lastLocation',
+                     'createdAt', 'updatedAt'])
+        && keysAll(['userId', 'trigger', 'active', 'startTime', 'createdAt'])
+        && request.resource.data.trigger in ['longPress', 'safeWalkTimeout']
+        && request.resource.data.active is bool
+        && recentTime(request.resource.data.startTime)
+        && recentTime(request.resource.data.createdAt)
+        && validSosOptional(request.resource.data);
+
+      allow update: if isUser(resource.data.userId)
+        && changedOnly(['active', 'status', 'composerOpened', 'locationKind',
+                        'batteryPercent', 'lastLocation', 'updatedAt'])
+        && request.resource.data.active is bool
+        && validSosOptional(request.resource.data);
+
+      allow delete: if false;
+    }
+
+    // ---------- locations ----------
+    function validLocationDoc(d) {
+      return keysOnly(['lat', 'lng', 'accuracy', 'battery', 'batteryAt', 'timestamp'])
+        && keysAll(['lat', 'lng', 'timestamp'])
+        && validLat(d.lat) && validLng(d.lng)
+        && validAccuracy(d)
+        && recentTime(d.timestamp)
+        && (!('battery' in d) || isIntIn(d.battery, 0, 100))
+        && (!('batteryAt' in d) || recentTime(d.batteryAt));
+    }
+
+    match /locations/{uid} {
+      // Phone Finder reads this one document.
+      match /latest/{docId} {
+        allow read: if isUser(uid) || grantAllows(uid, 'locationConsent');
+        allow create, update: if isUser(uid) && docId == 'current' && validLocationDoc(request.resource.data);
+        allow delete: if isUser(uid);
+      }
+      // Append-only history. Only the owner can write; nobody can edit.
+      match /history/{entryId} {
+        allow read: if isUser(uid) || grantAllows(uid, 'locationConsent');
+        allow create: if isUser(uid) && validLocationDoc(request.resource.data);
+        allow update: if false;
+        allow delete: if isUser(uid); // owner may erase their own history
+      }
+    }
+
+    // ---------- emergency contacts (optional cloud copy) ----------
+    function validContact(d) {
+      return keysOnly(['userId', 'name', 'phone', 'priority', 'updatedAt'])
+        && keysAll(['userId', 'name', 'phone', 'priority'])
+        && isStr(d.name, 80)
+        && d.phone is string && d.phone.matches('^\\+[1-9][0-9]{7,14}$')
+        && isIntIn(d.priority, 0, 9)
+        && optionalServerTime(d);
+    }
+    match /emergencyContacts/{contactId} {
+      allow read, delete: if isUser(resource.data.userId);
+      allow create: if isUser(request.resource.data.userId) && validContact(request.resource.data);
+      allow update: if isUser(resource.data.userId)
+        && request.resource.data.userId == resource.data.userId
+        && validContact(request.resource.data);
+    }
+
+    // ---------- alerts (written by functions; recipient may mark seen) ----------
+    match /alerts/{alertId} {
+      allow read: if isUser(resource.data.userId);
+      allow update: if isUser(resource.data.userId)
+        && changedOnly(['status'])
+        && request.resource.data.status in ['new', 'seen'];
+      allow create, delete: if false;
+    }
+
+    // ---------- news, subscriptions, settings ----------
+    match /safetyNews/{articleId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /subscriptions/{uid} {
+      allow get: if isUser(uid);   // entitlements are written only after server-side purchase verification
+      allow list, write: if false;
+    }
+    match /deviceSettings/{uid} {
+      allow read: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && keysOnly(['preferences', 'protectionSettings', 'updatedAt'])
+        && (!('preferences' in request.resource.data) || request.resource.data.preferences is map)
+        && (!('protectionSettings' in request.resource.data) || request.resource.data.protectionSettings is map)
+        && optionalServerTime(request.resource.data);
+      allow delete: if isUser(uid);
+    }
+
+    // Closed to every client (functions only): linkInvites, rateLimits, deviceCommands.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
