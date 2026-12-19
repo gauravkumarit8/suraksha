@@ -4,6 +4,7 @@ import '../core/repositories.dart';
 import '../core/safe_walk_store.dart';
 import '../platform/battery_source.dart';
 import '../platform/geo_location_source.dart';
+import '../platform/siren.dart';
 import '../platform/secure_store.dart';
 import '../platform/url_launcher_messenger.dart';
 import '../platform/walk_reminder.dart';
@@ -49,6 +50,8 @@ class AppDependencies {
       location: GeolocatorLocationSource(),
       battery: BatteryPlusSource(),
       launcher: messenger,
+      siren: AudioplayersSiren(),
+      sirenEnabled: () => settings.sirenEnabled,
     );
 
     final walkReminder = LocalNotificationWalkReminder();

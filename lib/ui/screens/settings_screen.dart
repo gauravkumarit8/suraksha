@@ -90,7 +90,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.settingsSiren),
+              subtitle: Text(l10n.settingsSirenHelp),
+              value: settings.sirenEnabled,
+              onChanged: (v) => settings.setSirenEnabled(v),
+            ),
+            const SizedBox(height: 8),
             SurakshaCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

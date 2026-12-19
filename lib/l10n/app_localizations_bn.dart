@@ -379,4 +379,20 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get healthStepsVivoOppo =>
       'সেটিংস → ব্যাটারি (বা অ্যাপ ব্যাটারি ম্যানেজমেন্ট) → সুরক্ষা → ব্যাকগ্রাউন্ড কার্যকলাপের অনুমতি দিন। দেখতে পেলে সুরক্ষার জন্য অটো-লঞ্চ বা অটোস্টার্টও চালু করুন।';
+
+  @override
+  String get settingsSiren => 'SOS-এর সময় জোরালো সাইরেন';
+
+  @override
+  String get settingsSirenHelp =>
+      'SOS শুরু হলে জোরালো অ্যালার্ম বাজায়। শব্দ করলে আপনার ঝুঁকি হতে পারলে এটি বন্ধ রাখুন।';
+
+  @override
+  String get sirenIsOn => 'সাইরেন চালু আছে';
+
+  @override
+  String get turnSirenOff => 'সাইরেন বন্ধ করুন';
+
+  @override
+  String get turnSirenOn => 'সাইরেন চালু করুন';
 }

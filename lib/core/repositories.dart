@@ -9,6 +9,7 @@ const _sosKey = 'sos_events_v1';
 const _nameKey = 'profile_name_v1';
 const _localeKey = 'locale_v1';
 const _notifAskedKey = 'notif_asked_v1';
+const _sirenKey = 'siren_v1';
 
 /// Runs jobs one after another so read-modify-write cycles never interleave.
 class _Serial {
@@ -115,6 +116,12 @@ class SettingsRepository {
   Future<void> saveLocaleCode(String? code) =>
       code == null ? _store.delete(_localeKey) : _store.write(_localeKey, code);
 
+  /// Off by default: a loud alarm can put someone hiding at risk.
+  Future<bool> loadSirenEnabled() async =>
+      (await _store.read(_sirenKey)) == '1';
+  Future<void> saveSirenEnabled(bool on) =>
+      _store.write(_sirenKey, on ? '1' : '0');
+
   /// True once we have shown our own explanation before Android's prompt.
   Future<bool> loadNotificationsAsked() async =>
       (await _store.read(_notifAskedKey)) == '1';
@@ -122,6 +129,7 @@ class SettingsRepository {
 
   Future<void> clear() async {
     await _store.delete(_notifAskedKey);
+    await _store.delete(_sirenKey);
     await _store.delete(_nameKey);
     await _store.delete(_localeKey);
   }
@@ -136,6 +144,7 @@ Future<void> eraseAllLocalData(KeyValueStore store) async {
     _localeKey,
     'safe_walk_v1', // SafeWalkRepository.storageKey
     _notifAskedKey,
+    _sirenKey,
   ]) {
     await store.delete(k);
   }

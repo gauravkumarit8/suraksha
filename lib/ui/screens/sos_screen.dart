@@ -197,6 +197,29 @@ class _Progress extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 12),
+        // Always available, so the person can start or stop it by hand.
+        if (controller.sirenOn)
+          FilledButton.tonalIcon(
+            icon: const Icon(Icons.volume_off),
+            label: Text(l10n.turnSirenOff),
+            onPressed: () => controller.toggleSiren(),
+          )
+        else
+          OutlinedButton.icon(
+            icon: const Icon(Icons.volume_up),
+            label: Text(l10n.turnSirenOn),
+            onPressed: () => controller.toggleSiren(),
+          ),
+        if (controller.sirenOn)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              l10n.sirenIsOn,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+        const SizedBox(height: 12),
         OutlinedButton.icon(
           icon: const Icon(Icons.call),
           label: Text(l10n.call112),

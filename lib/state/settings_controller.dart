@@ -9,6 +9,9 @@ class SettingsController extends ChangeNotifier {
   String _userName = '';
   String? _localeCode;
   bool _notificationsAsked = false;
+  bool _sirenEnabled = false;
+
+  bool get sirenEnabled => _sirenEnabled;
 
   bool get notificationsAsked => _notificationsAsked;
 
@@ -22,6 +25,7 @@ class SettingsController extends ChangeNotifier {
     _userName = await _repo.loadName();
     _localeCode = await _repo.loadLocaleCode();
     _notificationsAsked = await _repo.loadNotificationsAsked();
+    _sirenEnabled = await _repo.loadSirenEnabled();
     notifyListeners();
   }
 
@@ -29,6 +33,12 @@ class SettingsController extends ChangeNotifier {
     _userName = name.trim();
     notifyListeners();
     await _repo.saveName(_userName);
+  }
+
+  Future<void> setSirenEnabled(bool on) async {
+    _sirenEnabled = on;
+    notifyListeners();
+    await _repo.saveSirenEnabled(on);
   }
 
   Future<void> markNotificationsAsked() async {

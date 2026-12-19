@@ -379,4 +379,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get healthStepsVivoOppo =>
       'Settings → Battery (or App battery management) → Suraksha → allow background activity. Also allow Auto-launch or Autostart for Suraksha if you see it.';
+
+  @override
+  String get settingsSiren => 'Loud siren during SOS';
+
+  @override
+  String get settingsSirenHelp =>
+      'Plays a loud alarm when an SOS starts. Turn it off if making noise could put you at risk.';
+
+  @override
+  String get sirenIsOn => 'Siren is on';
+
+  @override
+  String get turnSirenOff => 'Turn siren off';
+
+  @override
+  String get turnSirenOn => 'Turn siren on';
 }

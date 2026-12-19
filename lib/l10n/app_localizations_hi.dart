@@ -378,4 +378,20 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get healthStepsVivoOppo =>
       'सेटिंग्स → बैटरी (या ऐप बैटरी प्रबंधन) → सुरक्षा → बैकग्राउंड गतिविधि की अनुमति दें। अगर दिखे तो सुरक्षा के लिए ऑटो-लॉन्च या ऑटोस्टार्ट भी चालू करें।';
+
+  @override
+  String get settingsSiren => 'SOS के दौरान तेज़ सायरन';
+
+  @override
+  String get settingsSirenHelp =>
+      'SOS शुरू होने पर तेज़ अलार्म बजाता है। अगर आवाज़ करने से आपको ख़तरा हो सकता है तो इसे बंद रखें।';
+
+  @override
+  String get sirenIsOn => 'सायरन चालू है';
+
+  @override
+  String get turnSirenOff => 'सायरन बंद करें';
+
+  @override
+  String get turnSirenOn => 'सायरन चालू करें';
 }

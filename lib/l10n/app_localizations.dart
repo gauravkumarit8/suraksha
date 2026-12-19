@@ -750,6 +750,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings → Battery (or App battery management) → Suraksha → allow background activity. Also allow Auto-launch or Autostart for Suraksha if you see it.'**
   String get healthStepsVivoOppo;
+
+  /// No description provided for @settingsSiren.
+  ///
+  /// In en, this message translates to:
+  /// **'Loud siren during SOS'**
+  String get settingsSiren;
+
+  /// No description provided for @settingsSirenHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays a loud alarm when an SOS starts. Turn it off if making noise could put you at risk.'**
+  String get settingsSirenHelp;
+
+  /// No description provided for @sirenIsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Siren is on'**
+  String get sirenIsOn;
+
+  /// No description provided for @turnSirenOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn siren off'**
+  String get turnSirenOff;
+
+  /// No description provided for @turnSirenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn siren on'**
+  String get turnSirenOn;
 }
 
 class _AppLocalizationsDelegate

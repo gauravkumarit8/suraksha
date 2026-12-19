@@ -192,5 +192,10 @@
   "healthStepsGeneric": "Settings → Apps → Suraksha → Battery → choose Unrestricted (or No restrictions).",
   "healthStepsXiaomi": "Settings → Apps → Manage apps → Suraksha → turn on Autostart, then Battery saver → No restrictions.",
   "healthStepsSamsung": "Settings → Apps → Suraksha → Battery → Unrestricted. Also turn off Put unused apps to sleep for Suraksha.",
-  "healthStepsVivoOppo": "Settings → Battery (or App battery management) → Suraksha → allow background activity. Also allow Auto-launch or Autostart for Suraksha if you see it."
+  "healthStepsVivoOppo": "Settings → Battery (or App battery management) → Suraksha → allow background activity. Also allow Auto-launch or Autostart for Suraksha if you see it.",
+  "settingsSiren": "Loud siren during SOS",
+  "settingsSirenHelp": "Plays a loud alarm when an SOS starts. Turn it off if making noise could put you at risk.",
+  "sirenIsOn": "Siren is on",
+  "turnSirenOff": "Turn siren off",
+  "turnSirenOn": "Turn siren on"
 }

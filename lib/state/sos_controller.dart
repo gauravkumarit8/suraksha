@@ -11,12 +11,16 @@ class SosController extends ChangeNotifier {
     required LocationSource location,
     required BatterySource battery,
     required MessageLauncher launcher,
+    SirenPlayer? siren,
+    bool Function()? sirenEnabled,
   }) {
     _engine = SosEngine(
       repository: repository,
       location: location,
       battery: battery,
       launcher: launcher,
+      siren: siren,
+      sirenEnabled: sirenEnabled,
       onChange: notifyListeners,
     );
   }
@@ -24,6 +28,8 @@ class SosController extends ChangeNotifier {
   late final SosEngine _engine;
 
   SosState get state => _engine.state;
+  bool get sirenOn => _engine.sirenOn;
+  Future<void> toggleSiren() => _engine.toggleSiren();
 
   Future<void> trigger({
     required SosTrigger trigger,

@@ -83,6 +83,8 @@ class SosEngine {
     required BatterySource battery,
     required MessageLauncher launcher,
     required void Function() onChange,
+    SirenPlayer? siren,
+    bool Function()? sirenEnabled,
     DateTime Function()? now,
     Duration locationTimeout = const Duration(seconds: 12),
   }) : _repo = repository,
@@ -90,6 +92,8 @@ class SosEngine {
        _battery = battery,
        _launcher = launcher,
        _onChange = onChange,
+       _siren = siren,
+       _sirenEnabled = sirenEnabled,
        _now = now ?? DateTime.now,
        _locationTimeout = locationTimeout;
 
@@ -98,6 +102,8 @@ class SosEngine {
   final BatterySource _battery;
   final MessageLauncher _launcher;
   final void Function() _onChange;
+  final SirenPlayer? _siren;
+  final bool Function()? _sirenEnabled;
   final DateTime Function() _now;
   final Duration _locationTimeout;
 
@@ -105,6 +111,31 @@ class SosEngine {
   SosState get state => _state;
 
   Timer? _timer;
+  bool _sirenOn = false;
+
+  /// True while the siren is sounding.
+  bool get sirenOn => _sirenOn;
+
+  Future<void> _setSiren(bool on) async {
+    final siren = _siren;
+    if (siren == null || _sirenOn == on) return;
+    _sirenOn = on;
+    _onChange();
+    try {
+      if (on) {
+        await siren.start();
+      } else {
+        await siren.stop();
+      }
+    } catch (_) {
+      // If the siren cannot start, say so (sirenOn goes back to false).
+      _sirenOn = !on;
+      _onChange();
+    }
+  }
+
+  /// Lets the person start or stop the siren by hand during an SOS.
+  Future<void> toggleSiren() => _setSiren(!_sirenOn);
   int _counter = 0;
   List<String> _phones = const [];
   String? _userName;
@@ -198,6 +229,9 @@ class SosEngine {
     _update(SosState(phase: SosPhase.running, event: event, completedSteps: 1));
     await _persist(event);
 
+    // Siren (only if the person turned it on in Settings).
+    if (_sirenEnabled?.call() ?? false) unawaited(_setSiren(true));
+
     // 2. Location (never prompts for permission mid-emergency).
     LocationResult loc;
     try {
@@ -269,6 +303,7 @@ class SosEngine {
   Future<bool> markSafe() async {
     final current = _state.event;
     if (current == null || current.status == SosStatus.cancelled) return false;
+    unawaited(_setSiren(false));
     final updated = current.copyWith(status: SosStatus.safe);
     _update(_state.copyWith(event: updated));
     await _persist(updated);
@@ -286,6 +321,7 @@ class SosEngine {
   /// Returns to idle after the person has seen the result.
   void dismiss() {
     if (_state.isActive) return;
+    unawaited(_setSiren(false));
     _timer?.cancel();
     _timer = null;
     _update(const SosState());
@@ -294,5 +330,7 @@ class SosEngine {
   void dispose() {
     _timer?.cancel();
     _timer = null;
+    final siren = _siren;
+    if (siren != null && _sirenOn) unawaited(siren.stop());
   }
 }

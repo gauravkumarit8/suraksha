@@ -52,3 +52,9 @@ abstract class WalkReminder {
 
   Future<void> cancel();
 }
+
+/// Loud local alarm used during an SOS. Works with no network.
+abstract class SirenPlayer {
+  Future<void> start();
+  Future<void> stop();
+}
